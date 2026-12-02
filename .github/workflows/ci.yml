@@ -45,9 +45,7 @@ jobs:
         run: npx --no-install prisma generate
 
       - name: TypeScript and backend build
-        run: |
-          printf '%s\n' 'const ciFailureProbe: number = "intentional failure";' > src/__ci_failure_probe__.ts
-          npm run build
+        run: npm run build
 
   frontend:
     name: Frontend Lint and Build
