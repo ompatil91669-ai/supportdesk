@@ -1,0 +1,289 @@
+newman
+
+SupportDesk API
+
+Γûí 01 - Health Check
+Γöö Health Check
+  GET http://localhost:5556/health [200 OK, 936B, 27ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  API health status is ok
+
+Γûí 02 - Authentication
+Γöö Admin Login - 200
+  POST http://localhost:5556/auth/login [200 OK, 1.39kB, 331ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Admin token and role are valid
+
+Γöö Login - Invalid Password (401)
+  POST http://localhost:5556/auth/login [401 Unauthorized, 1.1kB, 290ms]
+  ΓêÜ  Expected status 401
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γöö Register Test Customer
+  POST http://localhost:5556/auth/register [201 Created, 1.13kB, 332ms]
+  ΓêÜ  Expected status 201
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Customer registered with expected details
+
+Γöö Login Test Customer
+  POST http://localhost:5556/auth/login [200 OK, 1.46kB, 299ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Customer token and identity are valid
+
+Γöö Get Tickets - No Token (401)
+  GET http://localhost:5556/tickets [401 Unauthorized, 1kB, 8ms]
+  ΓêÜ  Expected status 401
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γöö Get Tickets - Invalid Token (401)
+  GET http://localhost:5556/tickets [401 Unauthorized, 1.01kB, 8ms]
+  ΓêÜ  Expected status 401
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γûí 03 - Users
+Γöö Get All Users
+  GET http://localhost:5556/users [200 OK, 4.38kB, 12ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Users have valid fields and no passwords
+
+Γöö Get Assignable Agents
+  GET http://localhost:5556/users/agents [200 OK, 1.11kB, 28ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Agent list contains valid public fields
+
+Γöö Create Test User
+  POST http://localhost:5556/users [201 Created, 1.17kB, 279ms]
+  ΓêÜ  Expected status 201
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Temporary customer created correctly
+
+Γöö Update Test User
+  PATCH http://localhost:5556/users/4923dec7-3242-48eb-bfef-a8ddb4f57272 [200 OK, 1.16kB, 18ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  User details updated correctly
+
+Γöö Delete Test User
+  DELETE http://localhost:5556/users/4923dec7-3242-48eb-bfef-a8ddb4f57272 [200 OK, 966B, 29ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Correct temporary user deleted
+
+Γöö Delete Nonexistent User - 404
+  DELETE http://localhost:5556/users/4923dec7-3242-48eb-bfef-a8ddb4f57272 [404 Not Found, 980B, 8ms]
+  ΓêÜ  Status code is 404
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid error response structure
+  ΓêÜ  Correct user not found error
+  ΓêÜ  Deleted user is not returned
+
+Γûí 04 - Tickets
+Γöö Create  Test Ticket
+  POST http://localhost:5556/tickets [201 Created, 1.26kB, 47ms]
+  ΓêÜ  Expected status 201
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  New ticket ID and details are correct
+
+Γöö Get Test Ticket
+  GET http://localhost:5556/tickets/TKT-AUTO-f618708c-67f5-415e-aede-91adf2755fc9 [200 OK, 1.25kB, 14ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Created ticket details are correct
+
+Γöö Get Tickets - Status Filter
+  GET http://localhost:5556/tickets?status=Open [200 OK, 3.75kB, 18ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Only Open tickets are returned
+
+Γöö Update Test Ticket Status
+  PATCH http://localhost:5556/tickets/TKT-AUTO-f618708c-67f5-415e-aede-91adf2755fc9 [200 OK, 1.25kB, 35ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Ticket status changed to Pending
+
+Γöö Update Ticket Priority
+  PATCH http://localhost:5556/tickets/TKT-AUTO-f618708c-67f5-415e-aede-91adf2755fc9 [200 OK, 1.25kB, 20ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Ticket priority changed to High
+
+Γöö Get Tickets - Priority Filter
+  GET http://localhost:5556/tickets?priority=High [200 OK, 2.81kB, 8ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Only High priority tickets are returned
+
+Γöö Invalid Ticket Status - 400
+  PATCH http://localhost:5556/tickets/TKT-AUTO-f618708c-67f5-415e-aede-91adf2755fc9 [400 Bad Request, 989B, 12ms]
+  ΓêÜ  Expected status 400
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γöö nvalid Ticket Priority - 400
+  PATCH http://localhost:5556/tickets/TKT-AUTO-f618708c-67f5-415e-aede-91adf2755fc9 [400 Bad Request, 989B, 10ms]
+  ΓêÜ  Expected status 400
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γöö Create Ticket - Missing Field (400)
+  POST http://localhost:5556/tickets [400 Bad Request, 989B, 12ms]
+  ΓêÜ  Expected status 400
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γöö Create Ticket - Invalid Email (400)
+  POST http://localhost:5556/tickets [400 Bad Request, 989B, 7ms]
+  ΓêÜ  Expected status 400
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γöö Invalid Ticket - 400
+  POST http://localhost:5556/tickets [400 Bad Request, 989B, 12ms]
+  ΓêÜ  Expected status 400
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γöö Get All Tickets
+  GET http://localhost:5556/tickets [200 OK, 3.9kB, 17ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Ticket list contains valid ticket objects
+
+Γöö Get Tickets - Pagination
+  GET http://localhost:5556/tickets?page=1&limit=5 [200 OK, 2.54kB, 15ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Pagination metadata is correct
+
+Γöö Invalid Pagination - 400
+  GET http://localhost:5556/tickets?page=0&limit=5 [400 Bad Request, 1kB, 8ms]
+  ΓêÜ  Expected status 400
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γöö Get Nonexistent Ticket - 404
+  GET http://localhost:5556/tickets/TKT-MISSING-f618708c-67f5-415e-aede-91adf2755fc9 [404 Not Found, 984B, 11ms]
+  ΓêÜ  Expected status 404
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γûí 05 - Comments
+Γöö Add Test Comment
+  POST http://localhost:5556/tickets/TKT-AUTO-f618708c-67f5-415e-aede-91adf2755fc9/comments [201 Created, 1.21kB, 68ms]
+  ΓêÜ  Expected status 201
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Comment created for the current ticket
+  ΓêÜ  Comment author is correct
+
+Γöö Get Ticket Comments
+  GET http://localhost:5556/tickets/TKT-AUTO-f618708c-67f5-415e-aede-91adf2755fc9/comments [200 OK, 1.21kB, 11ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Created comment exists in ticket comments
+
+Γöö Add Empty Comment - 400
+  POST http://localhost:5556/tickets/TKT-AUTO-f618708c-67f5-415e-aede-91adf2755fc9/comments [400 Bad Request, 990B, 11ms]
+  ΓêÜ  Expected status 400
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γûí 06 - RBAC Security
+Γöö Customer Access Users - 403
+  GET http://localhost:5556/users [403 Forbidden, 1.01kB, 11ms]
+  ΓêÜ  Expected status 403
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γöö Customer Access Other Ticket
+  GET http://localhost:5556/tickets/TKT-AUTO-f618708c-67f5-415e-aede-91adf2755fc9 [404 Not Found, 984B, 11ms]
+  ΓêÜ  Expected status 404
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γöö Customer Get Own Tickets
+  GET http://localhost:5556/tickets [200 OK, 967B, 12ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  New customer cannot see other users tickets
+
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé                         Γöé          executed Γöé            failed Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé              iterations Γöé                 1 Γöé                 0 Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé                requests Γöé                34 Γöé                 0 Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé            test-scripts Γöé                34 Γöé                 0 Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé      prerequest-scripts Γöé                 6 Γöé                 0 Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé              assertions Γöé               158 Γöé                 0 Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé total run duration: 4.8s                                        Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé total data received: 18.38kB (approx)                           Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé average response time: 59ms [min: 7ms, max: 332ms, s.d.: 103ms] Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
