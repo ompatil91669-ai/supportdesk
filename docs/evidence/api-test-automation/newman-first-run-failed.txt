@@ -1,0 +1,341 @@
+newman
+
+SupportDesk API
+
+Γûí 01 - Health Check
+Γöö Health Check
+  GET http://localhost:5556/health [200 OK, 936B, 30ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  API health status is ok
+
+Γûí 02 - Authentication
+Γöö Admin Login - 200
+  POST http://localhost:5556/auth/login [200 OK, 1.39kB, 265ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Admin token and role are valid
+
+Γöö Login - Invalid Password (401)
+  POST http://localhost:5556/auth/login [401 Unauthorized, 1.1kB, 239ms]
+  ΓêÜ  Expected status 401
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γöö Register Test Customer
+  POST http://localhost:5556/auth/register [201 Created, 1.13kB, 252ms]
+  ΓêÜ  Expected status 201
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Customer registered with expected details
+
+Γöö Login Test Customer
+  POST http://localhost:5556/auth/login [429 Too Many Requests, 1.15kB, 12ms]
+  1. Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  2. Successful response data
+  3. Customer token and identity are valid
+
+Γöö Get Tickets - No Token (401)
+  GET http://localhost:5556/tickets [401 Unauthorized, 1kB, 8ms]
+  ΓêÜ  Expected status 401
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γöö Get Tickets - Invalid Token (401)
+  GET http://localhost:5556/tickets [401 Unauthorized, 1.01kB, 7ms]
+  ΓêÜ  Expected status 401
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γûí 03 - Users
+Γöö Get All Users
+  GET http://localhost:5556/users [200 OK, 4.14kB, 13ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Users have valid fields and no passwords
+
+Γöö Get Assignable Agents
+  GET http://localhost:5556/users/agents [200 OK, 1.11kB, 6ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Agent list contains valid public fields
+
+Γöö Create Test User
+  POST http://localhost:5556/users [201 Created, 1.17kB, 261ms]
+  ΓêÜ  Expected status 201
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Temporary customer created correctly
+
+Γöö Update Test User
+  PATCH http://localhost:5556/users/15af71f6-adf9-450e-a3f7-401a59e150da [200 OK, 1.16kB, 12ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  User details updated correctly
+
+Γöö Delete Test User
+  DELETE http://localhost:5556/users/15af71f6-adf9-450e-a3f7-401a59e150da [200 OK, 966B, 14ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Correct temporary user deleted
+
+Γöö Delete Nonexistent User - 404
+  DELETE http://localhost:5556/users/15af71f6-adf9-450e-a3f7-401a59e150da [404 Not Found, 980B, 10ms]
+  ΓêÜ  Status code is 404
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid error response structure
+  ΓêÜ  Correct user not found error
+  ΓêÜ  Deleted user is not returned
+
+Γûí 04 - Tickets
+Γöö Create  Test Ticket
+  POST http://localhost:5556/tickets [201 Created, 1.26kB, 16ms]
+  ΓêÜ  Expected status 201
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  New ticket ID and details are correct
+
+Γöö Get Test Ticket
+  GET http://localhost:5556/tickets/TKT-AUTO-d45319f0-cfb7-45b3-91d5-5ce337d6b60c [200 OK, 1.25kB, 7ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Created ticket details are correct
+
+Γöö Get Tickets - Status Filter
+  GET http://localhost:5556/tickets?status=Open [200 OK, 3.75kB, 10ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Only Open tickets are returned
+
+Γöö Update Test Ticket Status
+  PATCH http://localhost:5556/tickets/TKT-AUTO-d45319f0-cfb7-45b3-91d5-5ce337d6b60c [200 OK, 1.25kB, 13ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Ticket status changed to Pending
+
+Γöö Update Ticket Priority
+  PATCH http://localhost:5556/tickets/TKT-AUTO-d45319f0-cfb7-45b3-91d5-5ce337d6b60c [200 OK, 1.25kB, 14ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Ticket priority changed to High
+
+Γöö Get Tickets - Priority Filter
+  GET http://localhost:5556/tickets?priority=High [200 OK, 2.47kB, 11ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Only High priority tickets are returned
+
+Γöö Invalid Ticket Status - 400
+  PATCH http://localhost:5556/tickets/TKT-AUTO-d45319f0-cfb7-45b3-91d5-5ce337d6b60c [400 Bad Request, 989B, 7ms]
+  ΓêÜ  Expected status 400
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γöö nvalid Ticket Priority - 400
+  PATCH http://localhost:5556/tickets/TKT-AUTO-d45319f0-cfb7-45b3-91d5-5ce337d6b60c [400 Bad Request, 989B, 9ms]
+  ΓêÜ  Expected status 400
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γöö Create Ticket - Missing Field (400)
+  POST http://localhost:5556/tickets [400 Bad Request, 989B, 9ms]
+  ΓêÜ  Expected status 400
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γöö Create Ticket - Invalid Email (400)
+  POST http://localhost:5556/tickets [400 Bad Request, 989B, 11ms]
+  ΓêÜ  Expected status 400
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γöö Invalid Ticket - 400
+  POST http://localhost:5556/tickets [400 Bad Request, 989B, 11ms]
+  ΓêÜ  Expected status 400
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γöö Get All Tickets
+  GET http://localhost:5556/tickets [200 OK, 3.84kB, 11ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Ticket list contains valid ticket objects
+
+Γöö Get Tickets - Pagination
+  GET http://localhost:5556/tickets?page=1&limit=5 [200 OK, 2.48kB, 11ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Pagination metadata is correct
+
+Γöö Invalid Pagination - 400
+  GET http://localhost:5556/tickets?page=0&limit=5 [400 Bad Request, 1kB, 10ms]
+  ΓêÜ  Expected status 400
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γöö Get Nonexistent Ticket - 404
+  GET http://localhost:5556/tickets/TKT-MISSING-d45319f0-cfb7-45b3-91d5-5ce337d6b60c [404 Not Found, 984B, 11ms]
+  ΓêÜ  Expected status 404
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γûí 05 - Comments
+Γöö Add Test Comment
+  POST http://localhost:5556/tickets/TKT-AUTO-d45319f0-cfb7-45b3-91d5-5ce337d6b60c/comments [201 Created, 1.21kB, 24ms]
+  ΓêÜ  Expected status 201
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Comment created for the current ticket
+  ΓêÜ  Comment author is correct
+
+Γöö Get Ticket Comments
+  GET http://localhost:5556/tickets/TKT-AUTO-d45319f0-cfb7-45b3-91d5-5ce337d6b60c/comments [200 OK, 1.21kB, 12ms]
+  ΓêÜ  Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Successful response data
+  ΓêÜ  Created comment exists in ticket comments
+
+Γöö Add Empty Comment - 400
+  POST http://localhost:5556/tickets/TKT-AUTO-d45319f0-cfb7-45b3-91d5-5ce337d6b60c/comments [400 Bad Request, 990B, 10ms]
+  ΓêÜ  Expected status 400
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  ΓêÜ  Expected error code
+
+Γûí 06 - RBAC Security
+Γöö Customer Access Users - 403
+  GET http://localhost:5556/users [401 Unauthorized, 1kB, 6ms]
+  4. Expected status 403
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  5. Expected error code
+
+Γöö Customer Access Other Ticket
+  GET http://localhost:5556/tickets/TKT-AUTO-d45319f0-cfb7-45b3-91d5-5ce337d6b60c [401 Unauthorized, 1kB, 5ms]
+  6. Expected status 404
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  7. Expected error code
+
+Γöö Customer Get Own Tickets
+  GET http://localhost:5556/tickets [401 Unauthorized, 1kB, 7ms]
+  8. Expected status 200
+  ΓêÜ  Response time below 3000 ms
+  ΓêÜ  Valid response structure
+  9. Successful response data
+ 10. New customer cannot see other users tickets
+
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé                         Γöé          executed Γöé           failed Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé              iterations Γöé                 1 Γöé                0 Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé                requests Γöé                34 Γöé                0 Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé            test-scripts Γöé                34 Γöé                0 Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé      prerequest-scripts Γöé                 6 Γöé                0 Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé              assertions Γöé               158 Γöé               10 Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé total run duration: 4.1s                                       Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé total data received: 17.37kB (approx)                          Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé average response time: 39ms [min: 5ms, max: 265ms, s.d.: 78ms] Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+[31m   # [39m[31m failure        [39m[31m detail                                                            [39m
+[90m     [39m[90m                [39m[90m                                                                   [39m
+ 01.  AssertionError  Expected status 200                                               
+                      expected response to have status code 200 but got 429             
+                      at assertion:0 in test-script                                     
+                      inside "02 - Authentication / Login Test Customer"                
+[90m     [39m[90m                [39m[90m                                                                   [39m
+ 02.  AssertionError  Successful response data                                          
+                      expected { code: 'TOO_MANY_REQUESTS', ΓÇª(1) } to deeply equal null 
+                      at assertion:3 in test-script                                     
+                      inside "02 - Authentication / Login Test Customer"                
+[90m     [39m[90m                [39m[90m                                                                   [39m
+ 03.  AssertionError  Customer token and identity are valid                             
+                      expected response to have status code 200 but got 429             
+                      at assertion:4 in test-script                                     
+                      inside "02 - Authentication / Login Test Customer"                
+[90m     [39m[90m                [39m[90m                                                                   [39m
+ 04.  AssertionError  Expected status 403                                               
+                      expected response to have status code 403 but got 401             
+                      at assertion:0 in test-script                                     
+                      inside "06 - RBAC Security / Customer Access Users - 403"         
+[90m     [39m[90m                [39m[90m                                                                   [39m
+ 05.  AssertionError  Expected error code                                               
+                      expected 'UNAUTHORIZED' to deeply equal 'FORBIDDEN'               
+                      at assertion:3 in test-script                                     
+                      inside "06 - RBAC Security / Customer Access Users - 403"         
+[90m     [39m[90m                [39m[90m                                                                   [39m
+ 06.  AssertionError  Expected status 404                                               
+                      expected response to have status code 404 but got 401             
+                      at assertion:0 in test-script                                     
+                      inside "06 - RBAC Security / Customer Access Other Ticket"        
+[90m     [39m[90m                [39m[90m                                                                   [39m
+ 07.  AssertionError  Expected error code                                               
+                      expected 'UNAUTHORIZED' to deeply equal 'TICKET_NOT_FOUND'        
+                      at assertion:3 in test-script                                     
+                      inside "06 - RBAC Security / Customer Access Other Ticket"        
+[90m     [39m[90m                [39m[90m                                                                   [39m
+ 08.  AssertionError  Expected status 200                                               
+                      expected response to have status code 200 but got 401             
+                      at assertion:0 in test-script                                     
+                      inside "06 - RBAC Security / Customer Get Own Tickets"            
+[90m     [39m[90m                [39m[90m                                                                   [39m
+ 09.  AssertionError  Successful response data                                          
+                      expected { code: 'UNAUTHORIZED', ΓÇª(1) } to deeply equal null      
+                      at assertion:3 in test-script                                     
+                      inside "06 - RBAC Security / Customer Get Own Tickets"            
+[90m     [39m[90m                [39m[90m                                                                   [39m
+ 10.  AssertionError  New customer cannot see other users tickets                       
+                      expected null to be an array                                      
+                      at assertion:4 in test-script                                     
+                      inside "06 - RBAC Security / Customer Get Own Tickets"            

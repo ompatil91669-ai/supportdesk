@@ -8,1222 +8,2239 @@
   },
   "item": [
     {
-      "name": "Health Check",
-      "request": {
-        "header": [],
-        "method": "GET",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "health"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/health"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Get All Tickets",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "header": [],
-        "method": "GET",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/tickets"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Get Assignable Agents",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "header": [],
-        "method": "GET",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "users",
-            "agents"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/users/agents"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Get Tickets - No Token (401)",
-      "request": {
-        "auth": {
-          "type": "noauth"
-        },
-        "header": [],
-        "method": "GET",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/tickets"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Get Tickets - Invalid Token (401)",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{vault:auth_secret_18f5}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "header": [],
-        "method": "GET",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/tickets"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Get Single Ticket",
-      "request": {
-        "header": [],
-        "method": "GET",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets",
-            "TKT-SEED-001"
-          ],
-          "port": "5000",
-          "protocol": "http",
-          "raw": "http://localhost:5000/tickets/TKT-SEED-001"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Create Ticket",
-      "request": {
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "text"
+      "name": "01 - Health Check",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "url": "{{baseUrl}}/health",
+            "auth": {
+              "type": "noauth"
             }
           },
-          "raw": "{\n  \"name\": \"Om\",\n  \"email\": \"om@agent.com\",\n  \"password\": \"{{agentPassword}}\"\n}"
-        },
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "method": "POST",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "register"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/register"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Update Ticket",
-      "request": {
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"name\": \"Updated Postman Customer\",\n  \"status\": \"Pending\"\n}"
-        },
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "method": "PATCH",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets",
-            "TKT-API-TEST-002"
-          ],
-          "port": "5000",
-          "protocol": "http",
-          "raw": "http://localhost:5000/tickets/TKT-API-TEST-002"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Invalid Ticket - 400",
-      "request": {
-        "auth": {
-          "bearer": [
+          "response": [],
+          "event": [
             {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "text"
-            }
-          },
-          "raw": "{\n  \"id\": \"TKT-INVALID-001\",\n  \"name\": \"Invalid Ticket Test\",\n  \"email\": \"invalid-email\",\n  \"status\": \"Invalid\",\n  \"priority\": \"Medium\"\n}"
-        },
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
-          }
-        ],
-        "method": "POST",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/tickets"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Missing Ticket - 404",
-      "request": {
-        "header": [],
-        "method": "GET",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets",
-            "TKT-NOT-EXIST"
-          ],
-          "port": "5000",
-          "protocol": "http",
-          "raw": "http://localhost:5000/tickets/TKT-NOT-EXIST"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Login - Invalid Password (401)",
-      "request": {
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          },
-          "raw": "{\r\n  \"email\": \"{{adminEmail}}\",\r\n  \"password\": \"intentionally-wrong-test-password\"\r\n}"
-        },
-        "header": [],
-        "method": "POST",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "auth",
-            "login"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/auth/login"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Admin Login - 200",
-      "request": {
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          },
-          "raw": "{\r\n  \"email\": \"{{adminEmail}}\",\r\n  \"password\": \"{{adminPassword}}\"\r\n}"
-        },
-        "header": [],
-        "method": "POST",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "auth",
-            "login"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/auth/login"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Get All Users",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "header": [],
-        "method": "GET",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "users"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/users"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Create Test User",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          },
-          "raw": "{\r\n  \"name\": \"Test User om\",\r\n  \"email\": \"{{managedUserEmail}}\",\r\n  \"password\": \"{{managedUserPassword}}\",\r\n  \"role\": \"Customer\"\r\n}"
-        },
-        "header": [],
-        "method": "POST",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "users"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/users"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Update Test User",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          },
-          "raw": "{\r\n  \"name\": \"Om Updated Test User\"\r\n}"
-        },
-        "header": [],
-        "method": "PATCH",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "users",
-            "{{managedUserId}}"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/users/{{managedUserId}}"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Delete Test User",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "header": [],
-        "method": "DELETE",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "users",
-            "{{managedUserId}}"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/users/{{managedUserId}}"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Create  Test Ticket",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          },
-          "raw": "{\r\n  \"id\": \"TKT-om1\",\r\n  \"name\": \"API Test\",\r\n  \"email\": \"omapi@test.com\",\r\n  \"status\": \"Open\",\r\n  \"priority\": \"Medium\"\r\n}"
-        },
-        "header": [],
-        "method": "POST",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/tickets"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Create Ticket - Missing Field (400)",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          },
-          "raw": "{\r\n  \"id\": \"TKT-om2\",\r\n  \"name\": \"Missing Field Test\",\r\n  \"status\": \"Open\",\r\n  \"priority\": \"Medium\"\r\n}"
-        },
-        "header": [],
-        "method": "POST",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/tickets"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Create Ticket - Invalid Email (400)",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          },
-          "raw": "{\r\n  \"id\": \"TKT-om3\",\r\n  \"name\": \"Invalid Email Test\",\r\n  \"email\": \"invalid-email\",\r\n  \"status\": \"Open\",\r\n  \"priority\": \"Medium\"\r\n}"
-        },
-        "header": [],
-        "method": "POST",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/tickets"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Get Test Ticket",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "header": [],
-        "method": "GET",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets",
-            "TKT-om1"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/tickets/TKT-om1"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Update Test Ticket Status",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          },
-          "raw": "{\r\n  \"status\": \"Pending\"\r\n}"
-        },
-        "header": [],
-        "method": "PATCH",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets",
-            "TKT-om1"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/tickets/TKT-om1"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Update Ticket Priority",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          },
-          "raw": "{\r\n  \"priority\": \"High\"\r\n}"
-        },
-        "header": [],
-        "method": "PATCH",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets",
-            "TKT-om1"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/tickets/TKT-om1"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Invalid Ticket Status - 400",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          },
-          "raw": "{\r\n  \"status\": \"Invalid\"\r\n}"
-        },
-        "header": [],
-        "method": "PATCH",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets",
-            "TKT-om1"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/tickets/TKT-om1"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "nvalid Ticket Priority - 400",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
-          },
-          "raw": "{\r\n  \"priority\": \"Critical\"\r\n}"
-        },
-        "header": [],
-        "method": "PATCH",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets",
-            "TKT-om1"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/tickets/TKT-om1"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Get Tickets - Pagination",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "header": [],
-        "method": "GET",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "query": [
-            {
-              "key": "page",
-              "value": "1"
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", function () {",
+                  "            pm.response.to.have.status(200);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Successful response data\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.error).to.eql(null);",
+                  "            pm.expect(body.data).to.not.eql(null);",
+                  "        });",
+                  "// DAY20_DETAILS",
+                  "pm.test(\"API health status is ok\", function () {",
+                  "    const body = pm.response.json();",
+                  "    const data = body.data;",
+                  "pm.expect(data.status).to.eql(\"ok\");",
+                  "});"
+                ]
+              }
             },
             {
-              "key": "limit",
-              "value": "5"
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const runId = pm.variables.replaceIn(\"{{$guid}}\");",
+                  "",
+                  "[",
+                  "    \"adminToken\", \"customerToken\", \"customerId\",",
+                  "    \"adminId\", \"ticketId\", \"managedUserId\", \"commentId\"",
+                  "].forEach(key => pm.environment.set(key, \"\"));",
+                  "",
+                  "pm.variables.set(\"autoManagedId\", \"\");",
+                  "pm.variables.set(\"requestedTicketId\", \"TKT-AUTO-\" + runId);",
+                  "pm.variables.set(\"missingTicketId\", \"TKT-MISSING-\" + runId);",
+                  "pm.variables.set(\"ticketEmail\", \"ticket-\" + runId + \"@example.com\");",
+                  "",
+                  "pm.environment.set(\"customerEmail\", \"customer-\" + runId + \"@example.com\");",
+                  "pm.environment.set(\"customerPassword\", \"Auto-\" + pm.variables.replaceIn(\"{{$guid}}\"));",
+                  "pm.environment.set(\"managedUserEmail\", \"user-\" + runId + \"@example.com\");",
+                  "pm.environment.set(\"managedUserPassword\", \"Auto-\" + pm.variables.replaceIn(\"{{$guid}}\"));",
+                  "pm.variables.set(\"managedUserDeleted\", \"\");"
+                ]
+              }
             }
-          ],
-          "raw": "http://localhost:5556/tickets?page=1&limit=5"
+          ]
         }
-      },
-      "response": []
+      ]
     },
     {
-      "name": "Invalid Pagination - 400",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
+      "name": "02 - Authentication",
+      "item": [
+        {
+          "name": "Admin Login - 200",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "raw": "{{adminLoginBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "auth": {
+              "type": "noauth"
             }
-          ],
-          "type": "bearer"
-        },
-        "header": [],
-        "method": "GET",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "query": [
+          },
+          "response": [],
+          "event": [
             {
-              "key": "page",
-              "value": "0"
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", function () {",
+                  "            pm.response.to.have.status(200);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Successful response data\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.error).to.eql(null);",
+                  "            pm.expect(body.data).to.not.eql(null);",
+                  "        });",
+                  "// DAY20_CHAIN",
+                  "pm.test(\"Admin token and role are valid\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const data = pm.response.json().data;",
+                  "    pm.expect(data.token).to.be.a(\"string\").and.not.empty;",
+                  "    pm.expect(data.tokenType).to.eql(\"Bearer\");",
+                  "    pm.expect(data.expiresIn).to.eql(3600);",
+                  "    pm.expect(data.user.role).to.eql(\"Admin\");",
+                  "    pm.expect(data.user.id).to.be.a(\"string\").and.not.empty;",
+                  "    pm.environment.set(\"adminToken\", data.token);",
+                  "    pm.environment.set(\"adminId\", data.user.id);",
+                  "});",
+                  "// DAY20_DETAILS"
+                ]
+              }
             },
             {
-              "key": "limit",
-              "value": "5"
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const email = pm.environment.get(\"adminEmail\");",
+                  "const password = pm.environment.get(\"adminPassword\");",
+                  "if (!email || !password) { throw new Error(\"Admin credentials are not configured\"); }",
+                  "const loginPassword = password;",
+                  "pm.variables.set(\"adminLoginBody\", JSON.stringify({ email: email, password: loginPassword }));"
+                ]
+              }
             }
-          ],
-          "raw": "http://localhost:5556/tickets?page=0&limit=5"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Get Tickets - Status Filter",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
-            }
-          ],
-          "type": "bearer"
+          ]
         },
-        "header": [],
-        "method": "GET",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "query": [
-            {
-              "key": "status",
-              "value": "Open"
-            }
-          ],
-          "raw": "http://localhost:5556/tickets?status=Open"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Get Tickets - Priority Filter",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "Login - Invalid Password (401)",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "raw": "{{adminLoginBody}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "auth": {
+              "type": "noauth"
             }
           },
-          "raw": ""
-        },
-        "header": [],
-        "method": "GET",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "query": [
+          "response": [],
+          "event": [
             {
-              "key": "priority",
-              "value": "High"
-            }
-          ],
-          "raw": "http://localhost:5556/tickets?priority=High"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Get Nonexistent Ticket - 404",
-      "request": {
-        "auth": {
-          "bearer": [
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 401\", function () {",
+                  "            pm.response.to.have.status(401);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Expected error code\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.data).to.eql(null);",
+                  "            pm.expect(body.error.code).to.eql(\"INVALID_CREDENTIALS\");",
+                  "            pm.expect(body.error.message).to.be.a(\"string\").and.not.empty;",
+                  "        });",
+                  "// DAY20_DETAILS"
+                ]
+              }
+            },
             {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const email = pm.environment.get(\"adminEmail\");",
+                  "const password = pm.environment.get(\"adminPassword\");",
+                  "if (!email || !password) { throw new Error(\"Admin credentials are not configured\"); }",
+                  "const loginPassword = \"Wrong-\" + pm.variables.replaceIn(\"{{$guid}}\");",
+                  "pm.variables.set(\"adminLoginBody\", JSON.stringify({ email: email, password: loginPassword }));"
+                ]
+              }
             }
-          ],
-          "type": "bearer"
+          ]
         },
-        "header": [],
-        "method": "GET",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets",
-            "TKT-NOT-EXIST-99999"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/tickets/TKT-NOT-EXIST-99999"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Add Test Comment",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "Register Test Customer",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Automation Customer\",\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{customerPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/register",
+            "auth": {
+              "type": "noauth"
             }
           },
-          "raw": "{\r\n  \"content\": \"API testing comment.\",\r\n  \"isInternal\": false\r\n}"
-        },
-        "header": [],
-        "method": "POST",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets",
-            "TKT-om1",
-            "comments"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/tickets/TKT-om1/comments"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Add Empty Comment - 400",
-      "request": {
-        "auth": {
-          "bearer": [
+          "response": [],
+          "event": [
             {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 201\", function () {",
+                  "            pm.response.to.have.status(201);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Successful response data\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.error).to.eql(null);",
+                  "            pm.expect(body.data).to.not.eql(null);",
+                  "        });",
+                  "// DAY20_CHAIN",
+                  "pm.test(\"Customer registered with expected details\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "    const data = pm.response.json().data;",
+                  "    pm.expect(data.role).to.eql(\"Customer\");",
+                  "    pm.expect(data.email).to.eql(pm.environment.get(\"customerEmail\"));",
+                  "    pm.expect(data.id).to.be.a(\"string\").and.not.empty;",
+                  "    pm.expect(data).to.not.have.property(\"passwordHash\");",
+                  "    pm.environment.set(\"customerId\", data.id);",
+                  "});",
+                  "// DAY20_DETAILS"
+                ]
+              }
             }
-          ],
-          "type": "bearer"
+          ]
         },
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "Login Test Customer",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{customerEmail}}\",\n  \"password\": \"{{customerPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "auth": {
+              "type": "noauth"
             }
           },
-          "raw": "{\r\n  \"content\": \"\",\r\n  \"isInternal\": false\r\n}"
-        },
-        "header": [],
-        "method": "POST",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets",
-            "TKT-om1",
-            "comments"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/tickets/TKT-om1/comments"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Get Ticket Comments",
-      "request": {
-        "auth": {
-          "bearer": [
+          "response": [],
+          "event": [
             {
-              "key": "token",
-              "type": "string",
-              "value": "{{adminToken}}"
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", function () {",
+                  "            pm.response.to.have.status(200);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Successful response data\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.error).to.eql(null);",
+                  "            pm.expect(body.data).to.not.eql(null);",
+                  "        });",
+                  "// DAY20_CHAIN",
+                  "pm.test(\"Customer token and identity are valid\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const data = pm.response.json().data;",
+                  "    pm.expect(data.token).to.be.a(\"string\").and.not.empty;",
+                  "    pm.expect(data.tokenType).to.eql(\"Bearer\");",
+                  "    pm.expect(data.expiresIn).to.eql(3600);",
+                  "    pm.expect(data.user.role).to.eql(\"Customer\");",
+                  "    pm.expect(data.user.id).to.eql(pm.environment.get(\"customerId\"));",
+                  "    pm.environment.set(\"customerToken\", data.token);",
+                  "});",
+                  "// DAY20_DETAILS"
+                ]
+              }
             }
-          ],
-          "type": "bearer"
+          ]
         },
-        "header": [],
-        "method": "GET",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets",
-            "TKT-om1",
-            "comments"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/tickets/TKT-om1/comments"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Register Test Customer",
-      "request": {
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "json"
-            }
+        {
+          "name": "Get Tickets - No Token (401)",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "url": "{{baseUrl}}/tickets"
           },
-          "raw": "{\r\n  \"name\": \"Omp\",\r\n  \"email\": \"{{customerEmail}}\",\r\n  \"password\": \"{{customerPassword}}\"\r\n}"
-        },
-        "header": [],
-        "method": "POST",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "auth",
-            "register"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/auth/register"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Login Test Customer",
-      "request": {
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "json"
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 401\", function () {",
+                  "            pm.response.to.have.status(401);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Expected error code\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.data).to.eql(null);",
+                  "            pm.expect(body.error.code).to.eql(\"UNAUTHORIZED\");",
+                  "            pm.expect(body.error.message).to.be.a(\"string\").and.not.empty;",
+                  "        });",
+                  "// DAY20_DETAILS"
+                ]
+              }
             }
+          ]
+        },
+        {
+          "name": "Get Tickets - Invalid Token (401)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "invalid-test-token",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "url": "{{baseUrl}}/tickets"
           },
-          "raw": "{\r\n  \"email\": \"{{customerEmail}}\",\r\n  \"password\": \"{{customerPassword}}\"\r\n}"
-        },
-        "header": [],
-        "method": "POST",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "auth",
-            "login"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/auth/login"
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 401\", function () {",
+                  "            pm.response.to.have.status(401);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Expected error code\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.data).to.eql(null);",
+                  "            pm.expect(body.error.code).to.eql(\"INVALID_TOKEN\");",
+                  "            pm.expect(body.error.message).to.be.a(\"string\").and.not.empty;",
+                  "        });",
+                  "// DAY20_DETAILS"
+                ]
+              }
+            }
+          ]
         }
-      },
-      "response": []
+      ]
     },
     {
-      "name": "Customer Access Users - 403",
-      "request": {
-        "auth": {
-          "bearer": [
+      "name": "03 - Users",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "url": "{{baseUrl}}/users"
+          },
+          "response": [],
+          "event": [
             {
-              "key": "token",
-              "type": "string",
-              "value": "{{customerToken}}"
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", function () {",
+                  "            pm.response.to.have.status(200);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Successful response data\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.error).to.eql(null);",
+                  "            pm.expect(body.data).to.not.eql(null);",
+                  "        });",
+                  "// DAY20_DETAILS",
+                  "pm.test(\"Users have valid fields and no passwords\", function () {",
+                  "    const body = pm.response.json();",
+                  "    const data = body.data;",
+                  "pm.expect(data).to.be.an(\"array\").and.not.empty;",
+                  "    data.forEach(user => {",
+                  "        pm.expect(user.id).to.be.a(\"string\").and.not.empty;",
+                  "        pm.expect(user.name).to.be.a(\"string\");",
+                  "        pm.expect(user.email).to.be.a(\"string\");",
+                  "        pm.expect([\"Admin\", \"Agent\", \"Customer\"]).to.include(user.role);",
+                  "        pm.expect(user).to.not.have.property(\"password\");",
+                  "        pm.expect(user).to.not.have.property(\"passwordHash\");",
+                  "    });",
+                  "    pm.expect(data.some(user => user.id === pm.environment.get(\"adminId\"))).to.eql(true);",
+                  "});"
+                ]
+              }
             }
-          ],
-          "type": "bearer"
+          ]
         },
-        "header": [],
-        "method": "GET",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "users"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/users"
+        {
+          "name": "Get Assignable Agents",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "url": "{{baseUrl}}/users/agents"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", function () {",
+                  "            pm.response.to.have.status(200);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Successful response data\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.error).to.eql(null);",
+                  "            pm.expect(body.data).to.not.eql(null);",
+                  "        });",
+                  "// DAY20_DETAILS",
+                  "pm.test(\"Agent list contains valid public fields\", function () {",
+                  "    const body = pm.response.json();",
+                  "    const data = body.data;",
+                  "pm.expect(data).to.be.an(\"array\");",
+                  "    data.forEach(agent => {",
+                  "        pm.expect(agent.id).to.be.a(\"string\").and.not.empty;",
+                  "        pm.expect(agent.name).to.be.a(\"string\");",
+                  "        pm.expect(agent.email).to.be.a(\"string\");",
+                  "        pm.expect(agent).to.not.have.property(\"passwordHash\");",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Test User",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Automation Managed User\",\n  \"email\": \"{{managedUserEmail}}\",\n  \"password\": \"{{managedUserPassword}}\",\n  \"role\": \"Customer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": "{{baseUrl}}/users"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 201\", function () {",
+                  "            pm.response.to.have.status(201);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Successful response data\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.error).to.eql(null);",
+                  "            pm.expect(body.data).to.not.eql(null);",
+                  "        });",
+                  "// DAY20_CHAIN",
+                  "pm.test(\"Temporary customer created correctly\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "    const data = pm.response.json().data;",
+                  "    pm.expect(data.role).to.eql(\"Customer\");",
+                  "    pm.expect(data.email).to.eql(pm.environment.get(\"managedUserEmail\"));",
+                  "    pm.expect(data.id).to.match(/^[0-9a-f-]{36}$/i);",
+                  "    pm.expect(data).to.not.have.property(\"passwordHash\");",
+                  "    pm.variables.set(\"autoManagedId\", data.id);",
+                  "    pm.environment.set(\"managedUserId\", data.id);",
+                  "});",
+                  "// DAY20_DETAILS"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Test User",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Om Updated Test User\",\n  \"role\": \"Customer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "url": "{{baseUrl}}/users/{{safeManagedUserId}}"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", function () {",
+                  "            pm.response.to.have.status(200);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Successful response data\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.error).to.eql(null);",
+                  "            pm.expect(body.data).to.not.eql(null);",
+                  "        });",
+                  "// DAY20_DETAILS",
+                  "pm.test(\"User details updated correctly\", function () {",
+                  "    const body = pm.response.json();",
+                  "    const data = body.data;",
+                  "pm.expect(data.id).to.eql(pm.environment.get(\"managedUserId\"));",
+                  "    pm.expect(data.name).to.eql(\"Om Updated Test User\");",
+                  "    pm.expect(data.role).to.eql(\"Customer\");",
+                  "    pm.expect(data).to.not.have.property(\"passwordHash\");",
+                  "});"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"safeManagedUserId\", \"__NO_TEST_USER_CREATED__\");",
+                  "const id = pm.variables.get(\"autoManagedId\");",
+                  "if (!id || !/^[0-9a-f-]{36}$/i.test(id) || id !== pm.environment.get(\"managedUserId\") || id === pm.environment.get(\"adminId\") || id === pm.environment.get(\"customerId\")) {",
+                  "    throw new Error(\"No verified temporary user ID from this run\");",
+                  "}",
+                  "pm.variables.set(\"safeManagedUserId\", id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete Test User",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "DELETE",
+            "url": "{{baseUrl}}/users/{{safeManagedUserId}}"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", function () {",
+                  "            pm.response.to.have.status(200);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Successful response data\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.error).to.eql(null);",
+                  "            pm.expect(body.data).to.not.eql(null);",
+                  "        });",
+                  "// DAY20_DETAILS",
+                  "pm.test(\"Correct temporary user deleted\", function () {",
+                  "    const body = pm.response.json();",
+                  "    const data = body.data;",
+                  "pm.expect(data.id).to.eql(pm.environment.get(\"managedUserId\"));",
+                  "});",
+                  "if (pm.response.code === 200 && pm.response.json().data.id === pm.variables.get(\"autoManagedId\")) {",
+                  "    pm.variables.set(\"managedUserDeleted\", \"yes\");",
+                  "}"
+                ]
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"safeManagedUserId\", \"__NO_TEST_USER_CREATED__\");",
+                  "const id = pm.variables.get(\"autoManagedId\");",
+                  "if (!id || !/^[0-9a-f-]{36}$/i.test(id) || id !== pm.environment.get(\"managedUserId\") || id === pm.environment.get(\"adminId\") || id === pm.environment.get(\"customerId\")) {",
+                  "    throw new Error(\"No verified temporary user ID from this run\");",
+                  "}",
+                  "pm.variables.set(\"safeManagedUserId\", id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete Nonexistent User - 404",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "DELETE",
+            "url": "{{baseUrl}}/users/{{safeManagedUserId}}"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.variables.set(\"safeManagedUserId\", \"__NO_VERIFIED_USER__\");",
+                  "const id = pm.variables.get(\"autoManagedId\");",
+                  "if (pm.variables.get(\"managedUserDeleted\") !== \"yes\" || !id || id !== pm.environment.get(\"managedUserId\") || id === pm.environment.get(\"adminId\") || id === pm.environment.get(\"customerId\")) {",
+                  "    throw new Error(\"No verified deleted test user\");",
+                  "}",
+                  "pm.variables.set(\"safeManagedUserId\", id);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "});",
+                  "pm.test(\"Valid error response structure\", function () {",
+                  "    pm.expect(pm.response.json()).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "});",
+                  "pm.test(\"Correct user not found error\", function () {",
+                  "    pm.expect(pm.response.json().error.code).to.eql(\"USER_NOT_FOUND\");",
+                  "});",
+                  "pm.test(\"Deleted user is not returned\", function () {",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.data).to.eql(null);",
+                  "    pm.expect(body.error.message).to.eql(\"User not found\");",
+                  "});"
+                ]
+              }
+            }
+          ]
         }
-      },
-      "response": []
+      ]
     },
     {
-      "name": "Customer Access Other Ticket",
-      "request": {
-        "auth": {
-          "bearer": [
+      "name": "04 - Tickets",
+      "item": [
+        {
+          "name": "Create  Test Ticket",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"{{requestedTicketId}}\",\n  \"name\": \"API Automation Test\",\n  \"email\": \"{{ticketEmail}}\",\n  \"status\": \"Open\",\n  \"priority\": \"Medium\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": "{{baseUrl}}/tickets"
+          },
+          "response": [],
+          "event": [
             {
-              "key": "token",
-              "type": "string",
-              "value": "{{customerToken}}"
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 201\", function () {",
+                  "            pm.response.to.have.status(201);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Successful response data\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.error).to.eql(null);",
+                  "            pm.expect(body.data).to.not.eql(null);",
+                  "        });",
+                  "// DAY20_CHAIN",
+                  "pm.test(\"New ticket ID and details are correct\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "    const data = pm.response.json().data;",
+                  "    pm.expect(data.id).to.eql(pm.variables.get(\"requestedTicketId\"));",
+                  "    pm.expect(data.name).to.eql(\"API Automation Test\");",
+                  "    pm.expect(data.status).to.eql(\"Open\");",
+                  "    pm.expect(data.priority).to.eql(\"Medium\");",
+                  "    pm.expect(data.userId).to.eql(pm.environment.get(\"adminId\"));",
+                  "    pm.environment.set(\"ticketId\", data.id);",
+                  "});",
+                  "// DAY20_DETAILS"
+                ]
+              }
             }
-          ],
-          "type": "bearer"
+          ]
         },
-        "header": [],
-        "method": "GET",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets",
-            "TKT-om1"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/tickets/TKT-om1"
+        {
+          "name": "Get Test Ticket",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "url": "{{baseUrl}}/tickets/{{ticketId}}"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", function () {",
+                  "            pm.response.to.have.status(200);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Successful response data\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.error).to.eql(null);",
+                  "            pm.expect(body.data).to.not.eql(null);",
+                  "        });",
+                  "// DAY20_DETAILS",
+                  "pm.test(\"Created ticket details are correct\", function () {",
+                  "    const body = pm.response.json();",
+                  "    const data = body.data;",
+                  "pm.expect(data.id).to.eql(pm.environment.get(\"ticketId\"));",
+                  "    pm.expect(data.name).to.eql(\"API Automation Test\");",
+                  "    pm.expect(data.status).to.eql(\"Open\");",
+                  "    pm.expect(data.priority).to.eql(\"Medium\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Tickets - Status Filter",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "url": "{{baseUrl}}/tickets?status=Open"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", function () {",
+                  "            pm.response.to.have.status(200);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Successful response data\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.error).to.eql(null);",
+                  "            pm.expect(body.data).to.not.eql(null);",
+                  "        });",
+                  "// DAY20_DETAILS",
+                  "pm.test(\"Only Open tickets are returned\", function () {",
+                  "    const body = pm.response.json();",
+                  "    const data = body.data;",
+                  "pm.expect(data).to.be.an(\"array\").and.not.empty;",
+                  "    data.forEach(ticket => {",
+                  "        pm.expect(ticket.status).to.eql(\"Open\");",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Test Ticket Status",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Pending\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "url": "{{baseUrl}}/tickets/{{ticketId}}"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", function () {",
+                  "            pm.response.to.have.status(200);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Successful response data\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.error).to.eql(null);",
+                  "            pm.expect(body.data).to.not.eql(null);",
+                  "        });",
+                  "// DAY20_DETAILS",
+                  "pm.test(\"Ticket status changed to Pending\", function () {",
+                  "    const body = pm.response.json();",
+                  "    const data = body.data;",
+                  "pm.expect(data.id).to.eql(pm.environment.get(\"ticketId\"));",
+                  "    pm.expect(data.status).to.eql(\"Pending\");",
+                  "    pm.expect(data.priority).to.eql(\"Medium\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Ticket Priority",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"priority\": \"High\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "url": "{{baseUrl}}/tickets/{{ticketId}}"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", function () {",
+                  "            pm.response.to.have.status(200);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Successful response data\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.error).to.eql(null);",
+                  "            pm.expect(body.data).to.not.eql(null);",
+                  "        });",
+                  "// DAY20_DETAILS",
+                  "pm.test(\"Ticket priority changed to High\", function () {",
+                  "    const body = pm.response.json();",
+                  "    const data = body.data;",
+                  "pm.expect(data.id).to.eql(pm.environment.get(\"ticketId\"));",
+                  "    pm.expect(data.priority).to.eql(\"High\");",
+                  "    pm.expect(data.status).to.eql(\"Pending\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Tickets - Priority Filter",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "url": "{{baseUrl}}/tickets?priority=High"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", function () {",
+                  "            pm.response.to.have.status(200);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Successful response data\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.error).to.eql(null);",
+                  "            pm.expect(body.data).to.not.eql(null);",
+                  "        });",
+                  "// DAY20_DETAILS",
+                  "pm.test(\"Only High priority tickets are returned\", function () {",
+                  "    const body = pm.response.json();",
+                  "    const data = body.data;",
+                  "pm.expect(data).to.be.an(\"array\").and.not.empty;",
+                  "    data.forEach(ticket => {",
+                  "        pm.expect(ticket.priority).to.eql(\"High\");",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Ticket Status - 400",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"InvalidStatus\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "url": "{{baseUrl}}/tickets/{{ticketId}}"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 400\", function () {",
+                  "            pm.response.to.have.status(400);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Expected error code\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.data).to.eql(null);",
+                  "            pm.expect(body.error.code).to.eql(\"VALIDATION_ERROR\");",
+                  "            pm.expect(body.error.message).to.be.a(\"string\").and.not.empty;",
+                  "        });",
+                  "// DAY20_DETAILS"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "nvalid Ticket Priority - 400",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"priority\": \"Urgent\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "PATCH",
+            "url": "{{baseUrl}}/tickets/{{ticketId}}"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 400\", function () {",
+                  "            pm.response.to.have.status(400);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Expected error code\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.data).to.eql(null);",
+                  "            pm.expect(body.error.code).to.eql(\"VALIDATION_ERROR\");",
+                  "            pm.expect(body.error.message).to.be.a(\"string\").and.not.empty;",
+                  "        });",
+                  "// DAY20_DETAILS"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Ticket - Missing Field (400)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"TKT-NEG-{{$guid}}\",\n  \"name\": \"Missing Email Test\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": "{{baseUrl}}/tickets"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 400\", function () {",
+                  "            pm.response.to.have.status(400);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Expected error code\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.data).to.eql(null);",
+                  "            pm.expect(body.error.code).to.eql(\"VALIDATION_ERROR\");",
+                  "            pm.expect(body.error.message).to.be.a(\"string\").and.not.empty;",
+                  "        });",
+                  "// DAY20_DETAILS"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create Ticket - Invalid Email (400)",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": \"TKT-NEG-{{$guid}}\",\n  \"name\": \"Invalid Email Test\",\n  \"email\": \"invalid-email\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": "{{baseUrl}}/tickets"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 400\", function () {",
+                  "            pm.response.to.have.status(400);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Expected error code\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.data).to.eql(null);",
+                  "            pm.expect(body.error.code).to.eql(\"VALIDATION_ERROR\");",
+                  "            pm.expect(body.error.message).to.be.a(\"string\").and.not.empty;",
+                  "        });",
+                  "// DAY20_DETAILS"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Ticket - 400",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Missing ID Test\",\n  \"email\": \"{{ticketEmail}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": "{{baseUrl}}/tickets"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 400\", function () {",
+                  "            pm.response.to.have.status(400);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Expected error code\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.data).to.eql(null);",
+                  "            pm.expect(body.error.code).to.eql(\"VALIDATION_ERROR\");",
+                  "            pm.expect(body.error.message).to.be.a(\"string\").and.not.empty;",
+                  "        });",
+                  "// DAY20_DETAILS"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get All Tickets",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "url": "{{baseUrl}}/tickets"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", function () {",
+                  "            pm.response.to.have.status(200);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Successful response data\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.error).to.eql(null);",
+                  "            pm.expect(body.data).to.not.eql(null);",
+                  "        });",
+                  "// DAY20_DETAILS",
+                  "pm.test(\"Ticket list contains valid ticket objects\", function () {",
+                  "    const body = pm.response.json();",
+                  "    const data = body.data;",
+                  "pm.expect(data).to.be.an(\"array\").and.not.empty;",
+                  "    data.forEach(ticket => {",
+                  "        pm.expect(ticket.id).to.be.a(\"string\");",
+                  "        pm.expect(ticket.name).to.be.a(\"string\");",
+                  "        pm.expect(ticket.email).to.be.a(\"string\");",
+                  "        pm.expect([\"Open\", \"Closed\", \"Pending\"]).to.include(ticket.status);",
+                  "        pm.expect([\"Low\", \"Medium\", \"High\"]).to.include(ticket.priority);",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Tickets - Pagination",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "url": "{{baseUrl}}/tickets?page=1&limit=5"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", function () {",
+                  "            pm.response.to.have.status(200);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Successful response data\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.error).to.eql(null);",
+                  "            pm.expect(body.data).to.not.eql(null);",
+                  "        });",
+                  "// DAY20_DETAILS",
+                  "pm.test(\"Pagination metadata is correct\", function () {",
+                  "    const body = pm.response.json();",
+                  "    const data = body.data;",
+                  "pm.expect(data).to.be.an(\"array\").and.not.empty;",
+                  "    pm.expect(data.length).to.be.at.most(5);",
+                  "    pm.expect(body.meta.page).to.eql(1);",
+                  "    pm.expect(body.meta.limit).to.eql(5);",
+                  "    pm.expect(body.meta.total).to.be.a(\"number\");",
+                  "    pm.expect(body.meta.total).to.be.at.least(data.length);",
+                  "    pm.expect(body.meta.totalPages).to.eql(Math.ceil(body.meta.total / 5));",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Invalid Pagination - 400",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "url": "{{baseUrl}}/tickets?page=0&limit=5"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 400\", function () {",
+                  "            pm.response.to.have.status(400);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Expected error code\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.data).to.eql(null);",
+                  "            pm.expect(body.error.code).to.eql(\"VALIDATION_ERROR\");",
+                  "            pm.expect(body.error.message).to.be.a(\"string\").and.not.empty;",
+                  "        });",
+                  "// DAY20_DETAILS"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Nonexistent Ticket - 404",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "url": "{{baseUrl}}/tickets/{{missingTicketId}}"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 404\", function () {",
+                  "            pm.response.to.have.status(404);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Expected error code\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.data).to.eql(null);",
+                  "            pm.expect(body.error.code).to.eql(\"TICKET_NOT_FOUND\");",
+                  "            pm.expect(body.error.message).to.be.a(\"string\").and.not.empty;",
+                  "        });",
+                  "// DAY20_DETAILS"
+                ]
+              }
+            }
+          ]
         }
-      },
-      "response": []
+      ]
     },
     {
-      "name": "Customer Get Own Tickets",
-      "request": {
-        "auth": {
-          "bearer": [
+      "name": "05 - Comments",
+      "item": [
+        {
+          "name": "Add Test Comment",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"API testing comment.\",\n  \"isInternal\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": "{{baseUrl}}/tickets/{{ticketId}}/comments"
+          },
+          "response": [],
+          "event": [
             {
-              "key": "token",
-              "type": "string",
-              "value": "{{customerToken}}"
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 201\", function () {",
+                  "            pm.response.to.have.status(201);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Successful response data\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.error).to.eql(null);",
+                  "            pm.expect(body.data).to.not.eql(null);",
+                  "        });",
+                  "// DAY20_CHAIN",
+                  "pm.test(\"Comment created for the current ticket\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "    const data = pm.response.json().data;",
+                  "    pm.expect(data.id).to.be.a(\"string\").and.not.empty;",
+                  "    pm.expect(data.ticketId).to.eql(pm.environment.get(\"ticketId\"));",
+                  "    pm.expect(data.content).to.eql(\"API testing comment.\");",
+                  "    pm.expect(data.isInternal).to.eql(false);",
+                  "    pm.environment.set(\"commentId\", data.id);",
+                  "});",
+                  "// DAY20_DETAILS",
+                  "pm.test(\"Comment author is correct\", function () {",
+                  "    const body = pm.response.json();",
+                  "    const data = body.data;",
+                  "pm.expect(data.authorId).to.eql(pm.environment.get(\"adminId\"));",
+                  "});"
+                ]
+              }
             }
-          ],
-          "type": "bearer"
+          ]
         },
-        "header": [],
-        "method": "GET",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "tickets"
-          ],
-          "port": "5556",
-          "protocol": "http",
-          "raw": "http://localhost:5556/tickets"
+        {
+          "name": "Get Ticket Comments",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "url": "{{baseUrl}}/tickets/{{ticketId}}/comments"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", function () {",
+                  "            pm.response.to.have.status(200);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Successful response data\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.error).to.eql(null);",
+                  "            pm.expect(body.data).to.not.eql(null);",
+                  "        });",
+                  "// DAY20_DETAILS",
+                  "pm.test(\"Created comment exists in ticket comments\", function () {",
+                  "    const body = pm.response.json();",
+                  "    const data = body.data;",
+                  "pm.expect(data).to.be.an(\"array\").and.not.empty;",
+                  "    const comment = data.find(c => c.id === pm.environment.get(\"commentId\"));",
+                  "    pm.expect(comment).to.be.an(\"object\");",
+                  "    pm.expect(comment.ticketId).to.eql(pm.environment.get(\"ticketId\"));",
+                  "    pm.expect(comment.content).to.eql(\"API testing comment.\");",
+                  "    pm.expect(comment.isInternal).to.eql(false);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add Empty Comment - 400",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"\",\n  \"isInternal\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "url": "{{baseUrl}}/tickets/{{ticketId}}/comments"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 400\", function () {",
+                  "            pm.response.to.have.status(400);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Expected error code\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.data).to.eql(null);",
+                  "            pm.expect(body.error.code).to.eql(\"VALIDATION_ERROR\");",
+                  "            pm.expect(body.error.message).to.be.a(\"string\").and.not.empty;",
+                  "        });",
+                  "// DAY20_DETAILS"
+                ]
+              }
+            }
+          ]
         }
-      },
-      "response": []
+      ]
+    },
+    {
+      "name": "06 - RBAC Security",
+      "item": [
+        {
+          "name": "Customer Access Users - 403",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "url": "{{baseUrl}}/users"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 403\", function () {",
+                  "            pm.response.to.have.status(403);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Expected error code\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.data).to.eql(null);",
+                  "            pm.expect(body.error.code).to.eql(\"FORBIDDEN\");",
+                  "            pm.expect(body.error.message).to.be.a(\"string\").and.not.empty;",
+                  "        });",
+                  "// DAY20_DETAILS"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Customer Access Other Ticket",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "url": "{{baseUrl}}/tickets/{{ticketId}}"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 404\", function () {",
+                  "            pm.response.to.have.status(404);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Expected error code\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.data).to.eql(null);",
+                  "            pm.expect(body.error.code).to.eql(\"TICKET_NOT_FOUND\");",
+                  "            pm.expect(body.error.message).to.be.a(\"string\").and.not.empty;",
+                  "        });",
+                  "// DAY20_DETAILS"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Customer Get Own Tickets",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{customerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET",
+            "url": "{{baseUrl}}/tickets"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Expected status 200\", function () {",
+                  "            pm.response.to.have.status(200);",
+                  "        });",
+                  "pm.test(\"Response time below 3000 ms\", function () {",
+                  "            pm.expect(pm.response.responseTime).to.be.below(3000);",
+                  "        });",
+                  "pm.test(\"Valid response structure\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body).to.have.all.keys(\"data\", \"error\", \"meta\");",
+                  "            pm.expect(body.meta).to.be.an(\"object\");",
+                  "        });",
+                  "pm.test(\"Successful response data\", function () {",
+                  "            const body = pm.response.json();",
+                  "            pm.expect(body.error).to.eql(null);",
+                  "            pm.expect(body.data).to.not.eql(null);",
+                  "        });",
+                  "// DAY20_DETAILS",
+                  "pm.test(\"New customer cannot see other users tickets\", function () {",
+                  "    const body = pm.response.json();",
+                  "    const data = body.data;",
+                  "pm.expect(data).to.be.an(\"array\");",
+                  "    pm.expect(data.length).to.eql(0);",
+                  "    pm.expect(body.meta.total).to.eql(0);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
-  "variable": [
-    {
-      "key": "json_web_token_13mg",
-      "secret": true
-    }
-  ]
+  "variable": [],
+  "auth": {
+    "type": "noauth"
+  },
+  "event": []
 }
