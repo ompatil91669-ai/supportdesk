@@ -1,0 +1,109 @@
+name: SupportDesk CI
+
+on:
+  push:
+    branches:
+      - feat/supportdeskom
+      - feat/githubactions-ci
+  pull_request:
+    branches:
+      - feat/supportdeskom
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: apps/api
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/api/package-lock.json
+
+      - name: Install backend dependencies
+        run: npm ci
+
+      - name: Generate Prisma Client
+        working-directory: apps/api/database
+        env:
+          DATABASE_URL: postgresql://supportdesk:build-only@localhost:5432/supportdesk
+        run: npx --no-install prisma generate
+
+      - name: TypeScript and backend build
+        run: npm run build
+
+  frontend:
+    name: Frontend Lint and Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: apps/web
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+      - name: TypeScript and frontend build
+        env:
+          VITE_API_BASE_URL: http://localhost:5556
+        run: npm run build
+
+  ticket-cli:
+    name: Ticket CLI Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: apps/api/ticket-cli
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: apps/api/ticket-cli/package-lock.json
+
+      - name: Install CLI dependencies
+        run: npm ci
+
+      - name: TypeScript and CLI build
+        run: npm run build
