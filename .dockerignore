@@ -1,9 +1,22 @@
 .git
+.github
 .vscode
+.idea
+
 **/node_modules
 **/dist
+**/build
 **/coverage
+
 **/*.backup
+**/*.log
+**/*.tmp
+**/*.temp
+
 **/.env
 **/.env.*
 !**/.env.example
+
+docs/
+revision/
+tatus --short
