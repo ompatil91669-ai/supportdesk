@@ -159,7 +159,7 @@ npm run build
    `supportdesk-postgres` named volume; stopping the containers does not remove
    that data.
 3. Open `http://localhost:5174` for the web app and check
-   `http://localhost:5001/health` for the API. To load the sample tickets, register
+   `http://localhost:5556/health` for the API. To load the sample tickets, register
    Customer accounts using matching `customer1@example.com` through
    `customer50@example.com` email addresses, then run:
 
@@ -179,3 +179,129 @@ npm run build
 5. Day 16 Gemini features are available only to Agent and Admin users. Add
    `GEMINI_API_KEY` to `apps/api/database/.env` for host-run API development.
    The key must never be added to frontend environment files or committed.
+
+## Day 22 - Docker Containerization
+
+### Prerequisites
+
+- Docker Desktop with Linux containers
+- Docker Compose
+- Git
+- Internet access for downloading images and dependencies
+
+### Application Architecture
+
+| Service | Runtime | Host Port | Container Port |
+|---|---|---|---|
+| Web | Nginx Alpine | 5174 | 80 |
+| API | Node.js 22 Alpine | 5556 | 5000 |
+| Database | PostgreSQL 16 Alpine | 5433 | 5432 |
+
+The Ticket CLI is a standalone command-line tool and does not require
+a continuously running container.
+
+Gemini is an external managed API and is not containerized.
+
+### Environment Configuration
+
+For a fresh setup, copy .env.example to .env.
+Do not overwrite an existing .env file.
+
+Replace the PostgreSQL password and JWT secret placeholders.
+The JWT secret must contain at least 32 characters.
+
+Set API_PORT=5556, WEB_PORT=5174 and POSTGRES_PORT=5433
+to reproduce the verified local setup.
+
+The Compose fallback API port remains 5001.
+
+Supply the existing Gemini API key securely at runtime.
+The current backend validation rejects an empty GEMINI_API_KEY.
+Never commit actual credentials or copy them into Docker images.
+
+### Build and Start
+
+```bash
+docker compose config --quiet
+docker compose build api web
+docker compose up -d --no-build --wait --wait-timeout 120
+docker compose ps
+```
+
+Frontend: http://localhost:5174
+
+Backend health endpoint: http://localhost:5556/health
+
+### Logs and Troubleshooting
+
+```bash
+docker compose logs --tail 50 api
+docker compose logs --tail 50 web
+docker compose logs --tail 50 postgres
+docker compose ps -a
+docker compose images
+```
+
+If the backend fails during startup, check runtime environment
+variables, database readiness and Prisma migration logs.
+
+If a port is already occupied, identify the conflicting process
+before changing any configured port.
+
+### Stop and Restart
+
+```bash
+docker compose stop
+docker compose up -d --no-build --wait --wait-timeout 120
+docker compose restart postgres
+```
+
+PostgreSQL data is stored in the supportdesk-postgres named volume.
+Do not use docker compose down -v unless intentional data deletion
+is required.
+
+### Security Improvements
+
+- Backend and frontend use multi-stage Docker builds.
+- Dependencies are installed using committed lockfiles and npm ci.
+- Backend runs as the non-root node user.
+- Frontend runs as the non-root nginx user.
+- Development dependencies are pruned from the backend runtime image.
+- Local environment files and unnecessary files are excluded.
+- All three services have health checks.
+- Published ports are bound to localhost.
+- The backend handles SIGTERM and SIGINT for graceful shutdown.
+
+### CI Compatibility
+
+Both application images use the repository root as their build context.
+
+Backend Dockerfile: apps/api/Dockerfile
+
+Frontend Dockerfile: apps/web/Dockerfile
+
+Suggested standalone build commands for a future CI Docker build job:
+
+```bash
+docker build -f apps/api/Dockerfile -t supportdesk-api:ci .
+docker build -f apps/web/Dockerfile --build-arg VITE_API_BASE_URL=http://localhost:5556 -t supportdesk-web:ci .
+```
+
+The frontend API URL is a non-secret build argument.
+Database credentials, JWT secret and Gemini credentials are runtime
+configuration and must not be supplied as image build arguments.
+
+The existing GitHub Actions workflow performs lint and TypeScript
+build checks. Docker image builds have been verified locally,
+but have not been added to GitHub Actions.
+
+### Cloud Deployment Follow-up
+
+For future deployment, review production API URLs, managed secrets,
+database hosting, TLS, image scanning and base image version pinning.
+
+No cloud deployment or image registry publishing was performed.
+
+### Reference
+
+https://docs.docker.com/
