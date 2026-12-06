@@ -34,3 +34,6 @@ desktop.ini
 *.tmp
 *.temp
 apps/api/ticket-cli/output.json
+
+# AWS staging environment template
+!infra/aws/.env.staging.example

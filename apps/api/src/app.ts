@@ -1,5 +1,5 @@
 
-import "./config/env";
+import { env } from "./config/env";
 import express, { Request, Response, NextFunction } from "express";
 import helmet from "helmet";
 import cors from "cors";
@@ -15,6 +15,10 @@ import { createSwaggerDocument } from "./docs/swagger";
 
 const app = express();
 
+if (env.TRUST_PROXY === "1") {
+  app.set("trust proxy", 1);
+}
+
 // Security headers
 app.use(helmet());
 
@@ -22,6 +26,7 @@ app.use(helmet());
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
+  ...(env.FRONTEND_ORIGIN ? [env.FRONTEND_ORIGIN] : []),
 ];
 
 app.use(
