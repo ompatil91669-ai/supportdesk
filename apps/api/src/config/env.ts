@@ -15,6 +15,9 @@ const envSchema = z.object({
 
   JWT_SECRET: z.string().min(32, "JWT_SECRET must be at least 32 characters"),
 
+  FRONTEND_ORIGIN: z.string().url().optional(),
+  TRUST_PROXY: z.literal("1").optional(),
+
   GEMINI_API_KEY: z.string().min(1).optional(),
   GEMINI_MODEL: z.string().min(1).default("gemini-3.5-flash-lite"),
 });
