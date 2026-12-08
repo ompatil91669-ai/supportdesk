@@ -33,6 +33,34 @@ interface PublicCommentContext {
   createdAt: Date;
 }
 
+type ProviderErrorReason =
+  | "region_restricted"
+  | "permission_denied"
+  | "invalid_api_key"
+  | "invalid_request"
+  | "quota_exhausted"
+  | "safety_blocked"
+  | "provider_error";
+
+const SAFE_PROVIDER_ERROR_CODES = new Set([
+  "ALREADY_EXISTS",
+  "API_KEY_INVALID",
+  "CANCELLED",
+  "DEADLINE_EXCEEDED",
+  "FAILED_PRECONDITION",
+  "INTERNAL",
+  "INVALID_ARGUMENT",
+  "INVALID_API_KEY",
+  "LOCATION_RESTRICTION",
+  "NOT_FOUND",
+  "PERMISSION_DENIED",
+  "REGION_RESTRICTION",
+  "RESOURCE_EXHAUSTED",
+  "UNAUTHENTICATED",
+  "UNAVAILABLE",
+  "UNKNOWN",
+]);
+
 export interface TicketAiContext {
   ticket: {
     id: string;
@@ -145,6 +173,9 @@ export async function createSuggestReplyStream(
         : {}),
     });
   } catch (error) {
+    if (!(error instanceof AppError)) {
+      logProviderError(error);
+    }
     logAiUsage({
       feature: "suggest-reply",
       promptVersion: SUGGEST_REPLY_PROMPT_VERSION,
@@ -258,6 +289,7 @@ export async function categoriseTicket(
       throw error;
     }
 
+    logProviderError(error);
     logAiUsage({
       feature: "categorise",
       promptVersion: CATEGORISE_TICKET_PROMPT_VERSION,
@@ -268,6 +300,114 @@ export async function categoriseTicket(
     });
     throw mapProviderError(error);
   }
+}
+
+function logProviderError(error: unknown): void {
+  const details = getProviderErrorDetails(error);
+  console.error(
+    JSON.stringify({
+      providerHttpStatus: details.httpStatus,
+      providerErrorCode: details.errorCode,
+      sanitizedReason: details.reason,
+    })
+  );
+}
+
+function getProviderErrorDetails(error: unknown): {
+  httpStatus: number | null;
+  errorCode: string;
+  reason: ProviderErrorReason;
+} {
+  if (!error || typeof error !== "object") {
+    return {
+      httpStatus: null,
+      errorCode: "UNKNOWN",
+      reason: "provider_error",
+    };
+  }
+
+  const candidate = error as Record<string, unknown>;
+  const nestedError =
+    candidate.error && typeof candidate.error === "object"
+      ? (candidate.error as Record<string, unknown>)
+      : undefined;
+  const httpStatus = [
+    candidate.status,
+    candidate.statusCode,
+    nestedError?.status,
+    nestedError?.code,
+  ].find(
+    (value): value is number =>
+      typeof value === "number" &&
+      Number.isInteger(value) &&
+      value >= 100 &&
+      value <= 599
+  ) ?? null;
+  const codeValue =
+    [
+      candidate.code,
+      candidate.status,
+      nestedError?.status,
+      nestedError?.code,
+    ].find(
+      (value): value is string =>
+        typeof value === "string" &&
+        SAFE_PROVIDER_ERROR_CODES.has(value.toUpperCase())
+    ) ?? "";
+  const errorCode = codeValue
+    ? codeValue.toUpperCase()
+    : httpStatus
+      ? `HTTP_${httpStatus}`
+      : "UNKNOWN";
+  const message =
+    typeof candidate.message === "string"
+      ? candidate.message.toUpperCase()
+      : "";
+  const nestedMessage =
+    typeof nestedError?.message === "string"
+      ? nestedError.message.toUpperCase()
+      : "";
+  const providerText = `${message} ${nestedMessage}`;
+
+  let reason: ProviderErrorReason = "provider_error";
+  if (
+    errorCode === "REGION_RESTRICTION" ||
+    errorCode === "LOCATION_RESTRICTION" ||
+    (/REGION|LOCATION|COUNTRY|TERRITOR/.test(providerText) &&
+      /NOT SUPPORTED|NOT AVAILABLE|RESTRICT|UNSUPPORTED|NOT ALLOWED/.test(
+        providerText
+      ))
+  ) {
+    reason = "region_restricted";
+  } else if (
+    errorCode === "API_KEY_INVALID" ||
+    errorCode === "INVALID_API_KEY" ||
+    errorCode === "UNAUTHENTICATED" ||
+    httpStatus === 401 ||
+    /INVALID.{0,20}API.?KEY|API.?KEY.{0,20}(INVALID|NOT VALID)/.test(
+      providerText
+    )
+  ) {
+    reason = "invalid_api_key";
+  } else if (
+    errorCode === "RESOURCE_EXHAUSTED" ||
+    httpStatus === 429 ||
+    /QUOTA|RATE LIMIT|RESOURCE_EXHAUSTED/.test(providerText)
+  ) {
+    reason = "quota_exhausted";
+  } else if (errorCode === "PERMISSION_DENIED" || httpStatus === 403) {
+    reason = "permission_denied";
+  } else if (
+    errorCode === "INVALID_ARGUMENT" ||
+    httpStatus === 400 ||
+    /INVALID REQUEST/.test(providerText)
+  ) {
+    reason = "invalid_request";
+  } else if (/SAFETY.*BLOCK|BLOCK.*SAFETY/.test(providerText)) {
+    reason = "safety_blocked";
+  }
+
+  return { httpStatus, errorCode, reason };
 }
 
 export function getSafeProviderErrorCode(error: unknown): string {
