@@ -1,0 +1,28 @@
+## EOD Report – Day 24
+**Project:** SupportDesk  
+**Task:** Render & Vercel Cloud Deployment
+
+### Completed Tasks
+- Successfully deployed the backend on Render and the frontend on Vercel.
+- Configured PostgreSQL and migrated the original project data: 17 users, 71 tickets, and 30 comments.
+- Configured the custom domain and HTTPS.
+- Verified authentication, ticket management, and comments.
+- Investigated the Gemini API 502 error and identified a region-related restriction through secure diagnostic logging.
+- Successfully verified AI Suggest Reply and Auto-categorise + Priority.
+- Committed and pushed AI diagnostic changes to GitHub.
+
+### Deployment Details
+- Frontend: Vercel
+- Backend: Render
+- Database: PostgreSQL
+- AI Provider: Google Gemini
+- Domain: https://support.techom.cloud
+- Branch: feat/render-vercel-deployment
+- Latest verified commit: a309f6b
+
+### Final Status
+Deployment and core functionality completed successfully.
+
+### Closing Activities
+- Final documentation and pull request verification.
+- Cloud resource cleanup to prevent unnecessary billing.
